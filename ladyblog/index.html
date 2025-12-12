@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ladyblog</title>
+    
+    <link rel="icon" type="image/jpeg" href="ladybug.jpg"> 
+    
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style type="text/css">
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Estilo da Barra de Rolagem */
+    ::-webkit-scrollbar {
+        width: 10px; 
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #1a1a1a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #444;
+        border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #666;
+    }
+
+    /* Iframe para Preencher a Área Central */
+    #conteudo-iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+        
+        position: absolute; 
+        top: 0;
+        left: 0;
+    }
+
+    /* Cabeçalho Fixo (Vermelho, Centralizado) */
+    .cabeça{
+        height: 20%;
+        width: 100%;
+        background-color: rgb(255, 0, 0);
+        
+        position: fixed; 
+        top: 0;
+        left: 0;
+        z-index: 1000; 
+        
+        padding: 20px; 
+        box-sizing: border-box; 
+        
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    /* Título "Ladyblog" com Fonte Lobster */
+    .cabeca-titulo {
+        font-family: 'Lobster', cursive;
+        color: white;
+        font-size: 5vw;
+        text-align: center;
+        margin: 0;
+    }
+
+    /* Menu Fixo (Preto) */
+    .menu{
+        height: 10%;
+        width: 100%;
+        background-color: rgb(26, 26, 26);
+        
+        position: fixed;
+        top: 20%; 
+        left: 0;
+        z-index: 999; 
+        
+        box-sizing: border-box;
+
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+    }
+
+    /* Estilo dos Links do Menu (Com Fonte Poppins) */
+    .menu a {
+        color: white;
+        text-decoration: none;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        padding: 10px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    /* Área Central (Container do Iframe) */
+    .body{
+        /* Espaço para Cabeça (20%) + Menu (10%) fixos */
+        padding-top: 30%;
+        /* Espaço para Footer (10%) fixo */
+        padding-bottom: 10%;
+        
+        min-height: 70vh; 
+        width: 100%;
+        
+        position: relative;
+        
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+    }
+    
+    /* Footer Fixo (Preto, na base) */
+    .footer{
+        height: 10%;
+        width: 100%;
+        background-color: rgb(26, 26, 26);
+        
+        position: fixed;
+        bottom: 0; 
+        left: 0;
+        z-index: 1000;
+        
+        box-sizing: border-box;
+
+        color: white;
+        text-align: center;
+        padding: 10px 0;
+    }
+</style>
+</head>
+<body>
+    
+    <div class="cabeça">
+        <h1 class="cabeca-titulo">Ladyblog</h1>
+    </div>
+    
+    <div class="menu">
+        <a href="ladybloghome.html" target="alvo-principal">HOME</a>
+        <a href="portadores.html" target="alvo-principal">PORTADORES</a>
+        <a href="miraculous.html" target="alvo-principal">MIRACULOUS</a>
+        <a href="kwamis.html" target="alvo-principal">KWAMIS</a>
+        <a href="filmografia.html" target="alvo-principal">FILMOGRAFIA</a>
+        <a href="fanclubs.html" target="alvo-principal">FANCLUBS</a>
+    </div>
+    
+    <div class="body">
+        <iframe name="alvo-principal" id="conteudo-iframe" src="ladybloghome.html"></iframe>
+    </div>
+    
+    <div class="footer"></div>
+</body>
+</html>

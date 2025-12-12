@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ladyblog - Fanclubs</title>
+    
+<style>
+    /* 🔴 NOVO: Estilo de Fundo com Textura de Bolinhas (Fundo VERMELHO e Bolinhas PRETAS) */
+    body {
+            /* Padrão Ladybug */
+            background-color: #FF0000; 
+            background-image: 
+                radial-gradient(circle at 15px 15px, #000 10px, transparent 0),
+                radial-gradient(circle at 65px 65px, #000 10px, transparent 0);
+            background-size: 100px 100px;
+            
+            /* Garante que preenche o iframe e remove margens padrão */
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            min-height: 100%; 
+            
+            font-family: Arial, sans-serif;
+            color: white; /* Mantido para o texto FORA do formulário */
+        }
+    .formulario-container {
+        max-width: 600px;
+        margin: 20px auto;
+        padding: 30px;
+        background-color: white; /* Fundo do formulário é branco */
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        color: #333; /* 🔴 CORREÇÃO AQUI: Define o texto interno como cinza escuro (legível) */
+    }
+    
+    h2 {
+        color: #e00000; /* Vermelho Ladybug */
+        border-bottom: 2px solid #e00000;
+        padding-bottom: 10px;
+        margin-top: 0;
+    }
+
+    fieldset {
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        padding: 15px;
+    }
+
+    legend {
+        font-weight: bold;
+        color: #444;
+        padding: 0 10px;
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+        color: #333; /* Opcional: Garante que as labels são escuras */
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box; 
+    }
+
+    input[type="checkbox"] {
+        margin-top: 15px;
+        margin-right: 8px;
+    }
+    
+    .checkbox-label {
+        display: inline;
+        font-weight: normal;
+        color: #333; /* Opcional: Garante que a label do checkbox é escura */
+    }
+
+    button {
+        background-color: #e00000;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    button:hover {
+        background-color: #c00000;
+    }
+</style>
+</head>
+<body>
+
+<div class="formulario-container">
+    <br><br><br><br><br><br><br><br>
+    <h2>Inscrição no Ladyblog Fanclub</h2>
+    <p>Preencha os dados abaixo para fazer parte da nossa comunidade oficial!</p>
+    
+    <form action="/submit-fanclub" method="post">
+        
+        <fieldset>
+            <legend>1. Informações Pessoais e de Contato</legend>
+            
+            <label for="nome">Nome Completo</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone">
+
+            <label for="data-nasc">Data de Nascimento</label>
+            <input type="date" id="data-nasc" name="data-nasc" required>
+            
+            <label for="rede-social">Principal Rede Social</label>
+            <input type="text" id="rede-social" name="rede-social" placeholder="@seudominio">
+        </fieldset>
+
+        <fieldset>
+            <legend>2. Informações Geográficas</legend>
+            
+            <label for="pais">País</label>
+            <input type="text" id="pais" name="pais" required>
+            
+            <label for="estado">Estado</label>
+            <input type="text" id="estado" name="estado">
+            
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade" name="cidade">
+        </fieldset>
+
+        <fieldset>
+            <legend>3. Preferências da Série</legend>
+            
+            <label for="heroi">Qual o seu super-herói favorito?</label>
+            <input type="text" id="heroi" name="heroi">
+            
+            <label for="kwami">Qual o seu Kwami favorito?</label>
+            <input type="text" id="kwami" name="kwami">
+            
+            <label for="temporada">Qual a sua temporada favorita?</label>
+            <select id="temporada" name="temporada">
+                <option value="">Selecione a temporada</option>
+                <option value="T1">1ª Temporada</option>
+                <option value="T2">2ª Temporada</option>
+                <option value="T3">3ª Temporada</option>
+                <option value="T4">4ª Temporada</option>
+                <option value="T5">5ª Temporada</option>
+                <option value="Outra">Outra / Filme</option>
+            </select>
+            
+            <label for="filme">Qual o seu filme favorito?</label>
+            <input type="text" id="filme" name="filme" placeholder="Ex: Miraculous: O Filme">
+
+            <label for="conheceu-site">Como conheceu o site?</label>
+            <input type="text" id="conheceu-site" name="conheceu-site" placeholder="Ex: Pesquisa, Redes Sociais, Amigos">
+        </fieldset>
+
+        <fieldset>
+            <legend>4. Permissões</legend>
+            <input type="checkbox" id="novidades" name="novidades">
+            <label for="novidades" class="checkbox-label">Eu aceito receber novidades por e-mail.</label>
+        </fieldset>
+
+        <button type="submit">Inscrever-se no Fanclub!</button>
+
+    </form>
+</div>
+
+</body>
+</html>
